@@ -399,6 +399,1404 @@ client.activityFeed().listChimpChatter(
 </dl>
 </details>
 
+## Audiences
+<details><summary><code>client.audiences.getAudienceContactList(audienceId) -> GetAudienceContactListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a list of omni-channel contacts for a given audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().getAudienceContactList(
+    "audience_id",
+    GetAudienceContactListRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `Optional<String>` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `Optional<String>` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Optional<Integer>` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createdBefore:** `Optional<OffsetDateTime>` — Restricts the response to contacts created at or before the specified time (inclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createdSince:** `Optional<OffsetDateTime>` — Restricts the response to contacts created after the specified time (exclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updatedBefore:** `Optional<OffsetDateTime>` — Restricts the response to contacts updated at or before the specified time (inclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updatedSince:** `Optional<OffsetDateTime>` — Restricts the response to contacts updated after the specified time (exclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortField:** `Optional<GetAudienceContactListRequestSortField>` — Specifies the field to sort the returned contacts by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortDir:** `Optional<GetAudienceContactListRequestSortDir>` — Determines the order direction for sorted results.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.createAudienceContact(audienceId, request) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new omni-channel contact for an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().createAudienceContact(
+    "audience_id",
+    CreateAudienceContactRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mergeFieldValidationMode:** `Optional<CreateAudienceContactRequestMergeFieldValidationMode>` — Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataMode:** `Optional<CreateAudienceContactRequestDataMode>` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**emailChannel:** `Optional<CreateAudienceContactRequestEmailChannel>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `Optional<String>` — The contact's detected language.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mergeFields:** `Optional<Map<String, CreateAudienceContactRequestMergeFieldsValue>>` — A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**smsChannel:** `Optional<CreateAudienceContactRequestSmsChannel>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `Optional<List<CreateAudienceContactRequestTagsItem>>` — An array of tags to add to the contact. Accepts tag name strings or objects with name and status. This operation is append-only; existing tags will be preserved, and only new tags from this array will be added.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updateExisting:** `Optional<Boolean>` — If a contact already exists, update them instead of returning a conflict error. When `true` and a matching contact is found (by email or phone), the existing contact is updated with the provided channel data. Defaults to `false`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.getAudienceContact(audienceId, contactId) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific omni-channel contact in an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().getAudienceContact(
+    "audience_id",
+    "contact_id",
+    GetAudienceContactRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `Optional<String>` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `Optional<String>` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.deleteAudienceContact(audienceId, contactId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().deleteAudienceContact(
+    "audience_id",
+    "contact_id",
+    DeleteAudienceContactRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.patchAudienceContact(audienceId, contactId, request) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing omni-channel contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().patchAudienceContact(
+    "audience_id",
+    "contact_id",
+    PatchAudienceContactRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — The unique id for the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mergeFieldValidationMode:** `Optional<PatchAudienceContactRequestMergeFieldValidationMode>` — Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dataMode:** `Optional<PatchAudienceContactRequestDataMode>` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**emailChannel:** `Optional<PatchAudienceContactRequestEmailChannel>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `Optional<String>` — The contact's detected language.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mergeFields:** `Optional<Map<String, PatchAudienceContactRequestMergeFieldsValue>>` — A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**smsChannel:** `Optional<PatchAudienceContactRequestSmsChannel>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `Optional<List<PatchAudienceContactRequestTagsItem>>` — An array of tags to add to the contact. Accepts tag name strings or objects with name and status. This operation is append-only; existing tags will be preserved, and only new tags from this array will be added.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.postAudiencesContactsActionsArchive(audienceId, contactId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Archives a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().postAudiencesContactsActionsArchive(
+    "audience_id",
+    "contact_id",
+    PostAudiencesContactsActionsArchiveRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — The unique id for the contact.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.postAudiencesContactsActionsForget(audienceId, contactId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Forgets a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().postAudiencesContactsActionsForget(
+    "audience_id",
+    "contact_id",
+    PostAudiencesContactsActionsForgetRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — The unique id for the contact.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.segments.getSegmentList() -> GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().getSegmentList(
+    GetSegmentListRequest
+        .builder()
+        .listId("list_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**fields:** `Optional<String>` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `Optional<String>` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Optional<Integer>` — The number of segments to return. The default is 10. Use a whole number from 1 to 1000. If you use a different value, the API returns a 400 error. The API does not change the value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — To get the next page of segments, set `cursor` to the `next_cursor` value from the previous response. Do not make or change a cursor value. If you do, pagination can stop without notice. To get the first page, do not include `cursor`. If a response does not contain `next_cursor`, there are no more pages. If segments are created or deleted while you get the pages, the response can skip or repeat a segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listId:** `String` — The unique ID of the list to get segments from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortField:** `Optional<GetSegmentListRequestSortField>` — The field to sort the segments by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortDir:** `Optional<GetSegmentListRequestSortDir>` — The sort direction. The default is DESC. Use ASC or DESC. The value is not case-sensitive. If you use a different value, the API returns a 400 error.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.createSegment(request) -> CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().createSegment(
+    CreateSegmentRequest
+        .builder()
+        .definition(
+            SegmentDefinition
+                .builder()
+                .match(SegmentDefinitionMatch.ALL)
+                .conditions(
+                    Arrays.asList(
+                        new HashMap<String, Object>() {{
+                            put("field", "merge0");
+                            put("op", "contains");
+                            put("value", new ArrayList<Object>(Arrays.asList("yahoo.com")));
+                        }}
+                    )
+                )
+                .contacts(
+                    SegmentDefinitionContacts
+                        .builder()
+                        .email(
+                            SegmentDefinitionContactsEmail
+                                .builder()
+                                .marketing(
+                                    Optional.of(
+                                        Arrays.asList(
+                                            SegmentDefinitionContactsEmailMarketingItem
+                                                .builder()
+                                                .sendable(true)
+                                                .build()
+                                        )
+                                    )
+                                )
+                                .build()
+                        )
+                        .build()
+                )
+                .schemaVersion(2)
+                .build()
+        )
+        .listId("a1b2c3d4e5")
+        .name("Example Segment")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**definition:** `SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listId:** `String` — The unique ID of the list that contains the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `String` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.getSegment(segmentId) -> GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().getSegment(
+    "segment_id",
+    GetSegmentRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `Optional<String>` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `Optional<String>` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.deleteSegment(segmentId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().deleteSegment(
+    "segment_id",
+    DeleteSegmentRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.updateSegment(segmentId, request) -> UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().updateSegment(
+    "segment_id",
+    UpdateSegmentRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**definition:** `Optional<SegmentDefinition>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.createSegmentSnapshot(segmentId) -> CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().createSegmentSnapshot(
+    "segment_id",
+    CreateSegmentSnapshotRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.getSegmentSnapshot(segmentId, snapshotId) -> GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().getSegmentSnapshot(
+    "segment_id",
+    "snapshot_id",
+    GetSegmentSnapshotRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotId:** `String` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.getSegmentSnapshotContactIdList(segmentId, snapshotId) -> GetSegmentSnapshotContactIdListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().getSegmentSnapshotContactIdList(
+    "segment_id",
+    "snapshot_id",
+    GetSegmentSnapshotContactIdListRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotId:** `String` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `Optional<String>` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `Optional<String>` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Optional<Integer>` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The number of members to return in one page. The default is 1000. The maximum is 100000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.getSegmentCount(segmentId) -> GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.segments().getSegmentCount(
+    "segment_id",
+    GetSegmentCountRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AuthorizedApps
 <details><summary><code>client.authorizedApps.list() -> SyncPagingIterable&amp;lt;ListAuthorizedAppsResponseAppsItem&amp;gt;</code></summary>
 <dl>
@@ -1932,7 +3330,7 @@ client.batchWebhooks().list(
 </dl>
 </details>
 
-<details><summary><code>client.batchWebhooks.create(request) -> BatchWebhook</code></summary>
+<details><summary><code>client.batchWebhooks.create(request) -> CreateBatchWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -4604,7 +6002,7 @@ client.campaigns().listSendChecklist(
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>client.connectedSites.list() -> SyncPagingIterable&amp;lt;ConnectedSite&amp;gt;</code></summary>
 <dl>
 <dd>
@@ -4744,6 +6142,14 @@ client.connectedSites().create(
 <dd>
 
 **foreignId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listId:** `Optional<String>` — The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
     
 </dd>
 </dl>
@@ -4889,6 +6295,74 @@ client.connectedSites().delete(
 </dl>
 </details>
 
+<details><summary><code>client.connectedSites.patchConnectedSitesId(connectedSiteId, request) -> ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.connectedSites().patchConnectedSitesId(
+    "connected_site_id",
+    PatchConnectedSitesIdRequest
+        .builder()
+        .listId("1a2df69511")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listId:** `String` — The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.connectedSites.createActionVerifyScriptInstallation(connectedSiteId)</code></summary>
 <dl>
 <dd>
@@ -4919,6 +6393,124 @@ Verify that the connected sites script has been installed, either via the script
 client.connectedSites().createActionVerifyScriptInstallation(
     "connected_site_id",
     CreateActionVerifyScriptInstallationConnectedSitesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.postConnectedSitesIdActionsEnablePixel(connectedSiteId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.connectedSites().postConnectedSitesIdActionsEnablePixel(
+    "connected_site_id",
+    PostConnectedSitesIdActionsEnablePixelRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.postConnectedSitesIdActionsDisablePixel(connectedSiteId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.connectedSites().postConnectedSitesIdActionsDisablePixel(
+    "connected_site_id",
+    PostConnectedSitesIdActionsDisablePixelRequest
         .builder()
         .build()
 );
@@ -17548,6 +19140,7 @@ client.lists().createMemberNote(
     "subscriber_hash",
     CreateMemberNoteListsRequest
         .builder()
+        .note("note")
         .build()
 );
 ```
@@ -17580,7 +19173,7 @@ client.lists().createMemberNote(
 <dl>
 <dd>
 
-**note:** `Optional<String>` — The content of the note. Note length is limited to 1,000 characters.
+**note:** `String` — The content of the note. Note length is limited to 1,000 characters.
     
 </dd>
 </dl>
@@ -20155,7 +21748,7 @@ client.lists().listWebhooks(
 </dl>
 </details>
 
-<details><summary><code>client.lists.createWebhook(listId, request) -> ListWebhooks</code></summary>
+<details><summary><code>client.lists.createWebhook(listId, request) -> CreateWebhookListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -23927,6 +25520,7 @@ client.smsCampaigns().create(
     CreateSmsCampaignsRequest
         .builder()
         .name("name")
+        .listId(1)
         .build()
 );
 ```
@@ -23951,7 +25545,7 @@ client.smsCampaigns().create(
 <dl>
 <dd>
 
-**listId:** `Optional<Integer>` — The numeric ID of the list to send the campaign to.
+**listId:** `Integer` — The numeric ID of the list to send the campaign to.
     
 </dd>
 </dl>

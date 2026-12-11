@@ -1,0 +1,34 @@
+# DO NOT EDIT MANUALLY - Managed by Fern Replay
+version: "1.0"
+generations:
+  - commit_sha: f5256eee1cf818f51698291509c1690d2e91ab92
+    tree_hash: 0b2d0d8a087fc76ada8fb556575f0037a7980198
+    timestamp: 2026-09-10T18:13:20.643Z
+    cli_version: unknown
+    generator_versions: {}
+  - commit_sha: 2a8896c028ec41906d549d30d2b4a9c589d31f25
+    tree_hash: 52717be1d2f83d12aea53b8ecce84bca8077422c
+    timestamp: 2026-09-10T18:13:20.982Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.19.2
+  - commit_sha: 2dd29af7587bb9947ad0fb87c10257fc3fdfedef
+    tree_hash: 477a1aeb83b45632601db1c71a04ae48a2ad761d
+    timestamp: 2026-09-14T15:47:46.042Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.19.2
+  - commit_sha: 51aae61168a42f36008e41098623f188de1481f3
+    tree_hash: 7de9d78c60b725095c8f37d51bb4b23f17805ea6
+    timestamp: 2026-09-16T14:45:08.382Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.19.2
+  - commit_sha: 6d6c62265ff4213acff58d54fd8c96d79a29867c
+    tree_hash: bdb1c598ddb242ec0b4c76812de2bba3914a29c4
+    timestamp: 2026-09-18T18:22:43.580Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-java-sdk: 4.19.2
+current_generation: 6d6c62265ff4213acff58d54fd8c96d79a29867c
+patches: []

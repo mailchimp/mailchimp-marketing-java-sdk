@@ -32,12 +32,14 @@ import com.mailchimp.marketing.core.QueryStringMapper;
 import com.mailchimp.marketing.core.RequestOptions;
 import com.mailchimp.marketing.core.RetryInterceptor;
 import com.mailchimp.marketing.core.pagination.SyncPagingIterable;
+import com.mailchimp.marketing.errors.ContentTooLargeError;
 import com.mailchimp.marketing.resources.batches.requests.CreateBatchesRequest;
 import com.mailchimp.marketing.resources.batches.requests.DeleteBatchesRequest;
 import com.mailchimp.marketing.resources.batches.requests.GetBatchesRequest;
 import com.mailchimp.marketing.resources.batches.requests.ListBatchesRequest;
 import com.mailchimp.marketing.resources.batches.types.ListBatchesResponse;
 import com.mailchimp.marketing.types.Batch;
+import com.mailchimp.marketing.types.ContentTooLargeErrorBody;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
@@ -248,6 +250,17 @@ public class AsyncRawBatchesClient {
                         future.complete(new MailchimpClientHttpResponse<>(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Batch.class), response));
                         return;
+                    }
+                    try {
+                        if (response.code() == 413) {
+                            future.completeExceptionally(new ContentTooLargeError(
+                                    ObjectMappers.JSON_MAPPER.readValue(
+                                            responseBodyString, ContentTooLargeErrorBody.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
                     }
                     Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
                     future.completeExceptionally(new MailchimpClientApiException(

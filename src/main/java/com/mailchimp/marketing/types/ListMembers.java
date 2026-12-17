@@ -44,6 +44,8 @@ public final class ListMembers {
 
     private final Optional<String> contactId;
 
+    private final Optional<OffsetDateTime> dateAdded;
+
     private final Optional<String> emailAddress;
 
     private final Optional<String> emailClient;
@@ -108,6 +110,7 @@ public final class ListMembers {
             Optional<List<ListMembersLinksItem>> links,
             Optional<Boolean> consentsToOneToOneMessaging,
             Optional<String> contactId,
+            Optional<OffsetDateTime> dateAdded,
             Optional<String> emailAddress,
             Optional<String> emailClient,
             Optional<Object> emailType,
@@ -141,6 +144,7 @@ public final class ListMembers {
         this.links = links;
         this.consentsToOneToOneMessaging = consentsToOneToOneMessaging;
         this.contactId = contactId;
+        this.dateAdded = dateAdded;
         this.emailAddress = emailAddress;
         this.emailClient = emailClient;
         this.emailType = emailType;
@@ -195,6 +199,14 @@ public final class ListMembers {
     @JsonProperty("contact_id")
     public Optional<String> getContactId() {
         return contactId;
+    }
+
+    /**
+     * @return The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+     */
+    @JsonProperty("date_added")
+    public Optional<OffsetDateTime> getDateAdded() {
+        return dateAdded;
     }
 
     /**
@@ -444,6 +456,7 @@ public final class ListMembers {
         return links.equals(other.links)
                 && consentsToOneToOneMessaging.equals(other.consentsToOneToOneMessaging)
                 && contactId.equals(other.contactId)
+                && dateAdded.equals(other.dateAdded)
                 && emailAddress.equals(other.emailAddress)
                 && emailClient.equals(other.emailClient)
                 && emailType.equals(other.emailType)
@@ -481,6 +494,7 @@ public final class ListMembers {
                 this.links,
                 this.consentsToOneToOneMessaging,
                 this.contactId,
+                this.dateAdded,
                 this.emailAddress,
                 this.emailClient,
                 this.emailType,
@@ -528,6 +542,8 @@ public final class ListMembers {
         private Optional<Boolean> consentsToOneToOneMessaging = Optional.empty();
 
         private Optional<String> contactId = Optional.empty();
+
+        private Optional<OffsetDateTime> dateAdded = Optional.empty();
 
         private Optional<String> emailAddress = Optional.empty();
 
@@ -595,6 +611,7 @@ public final class ListMembers {
             links(other.getLinks());
             consentsToOneToOneMessaging(other.getConsentsToOneToOneMessaging());
             contactId(other.getContactId());
+            dateAdded(other.getDateAdded());
             emailAddress(other.getEmailAddress());
             emailClient(other.getEmailClient());
             emailType(other.getEmailType());
@@ -666,6 +683,20 @@ public final class ListMembers {
 
         public Builder contactId(String contactId) {
             this.contactId = Optional.ofNullable(contactId);
+            return this;
+        }
+
+        /**
+         * <p>The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.</p>
+         */
+        @JsonSetter(value = "date_added", nulls = Nulls.SKIP)
+        public Builder dateAdded(Optional<OffsetDateTime> dateAdded) {
+            this.dateAdded = dateAdded;
+            return this;
+        }
+
+        public Builder dateAdded(OffsetDateTime dateAdded) {
+            this.dateAdded = Optional.ofNullable(dateAdded);
             return this;
         }
 
@@ -1080,6 +1111,7 @@ public final class ListMembers {
                     links,
                     consentsToOneToOneMessaging,
                     contactId,
+                    dateAdded,
                     emailAddress,
                     emailClient,
                     emailType,
@@ -1117,6 +1149,7 @@ public final class ListMembers {
             if (key.equalsIgnoreCase("_links")
                     || key.equalsIgnoreCase("consents_to_one_to_one_messaging")
                     || key.equalsIgnoreCase("contact_id")
+                    || key.equalsIgnoreCase("date_added")
                     || key.equalsIgnoreCase("email_address")
                     || key.equalsIgnoreCase("email_client")
                     || key.equalsIgnoreCase("email_type")

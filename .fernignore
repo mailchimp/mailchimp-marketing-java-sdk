@@ -4,3 +4,5 @@
 .gitattributes
 LICENSE
 NOTICE
+.github/workflows/ci.yml
+.publish/prepare.sh

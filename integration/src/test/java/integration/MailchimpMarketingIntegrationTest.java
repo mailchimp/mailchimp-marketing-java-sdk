@@ -154,6 +154,14 @@ class MailchimpMarketingIntegrationTest {
 
     @Test
     @Order(3)
+    @DisplayName("GET /3.0/lists/{list_id}")
+    void getList() {
+        SubscriberList list = client.lists().get(listId);
+        assertEquals(listId, list.getId().orElse(null));
+    }
+
+    @Test
+    @Order(4)
     @DisplayName("POST /3.0/lists/{list_id}/members")
     void createMember() {
         ListMembers member = client.lists()
@@ -170,7 +178,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(4)
+    @Order(5)
     @DisplayName("POST /3.0/audiences/{audience_id}/contacts")
     void createContact() {
         AudiencesContact contact = client.audiences()
@@ -192,7 +200,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(5)
+    @Order(6)
     @DisplayName("GET /3.0/audiences/{audience_id}/contacts/{contact_id} has source API - Generic")
     void getContact() {
         AudiencesContact contact = client.audiences().getAudienceContact(listId, contactId);
@@ -203,7 +211,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(6)
+    @Order(7)
     @DisplayName("PATCH /3.0/audiences/{audience_id}/contacts/{contact_id} sets FNAME")
     void patchContact() {
         AudiencesContact contact = client.audiences()
@@ -222,7 +230,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(7)
+    @Order(8)
     @DisplayName("POST /3.0/audiences/{audience_id}/contacts/{contact_id}/actions/forget")
     void forgetContact() {
         client.audiences().postAudiencesContactsActionsForget(listId, contactId);
@@ -230,7 +238,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(8)
+    @Order(9)
     @DisplayName("POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent")
     void deleteMemberPermanently() {
         client.lists().createMemberActionDeletePermanent(listId, subscriberHash(memberEmail));
@@ -238,7 +246,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(9)
+    @Order(10)
     @DisplayName("GET /3.0/batches")
     void listBatches() {
         List<Batch> page = client.batches()
@@ -248,7 +256,7 @@ class MailchimpMarketingIntegrationTest {
     }
 
     @Test
-    @Order(10)
+    @Order(11)
     @DisplayName("GET /3.0/ecommerce/stores")
     void listStores() {
         List<ECommerceStore> page = client.ecommerce()

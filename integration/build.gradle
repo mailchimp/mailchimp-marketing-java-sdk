@@ -1,0 +1,44 @@
+// Integration tests that install the SDK from a local Maven repository (see
+// run.sh) and call the live Mailchimp Marketing API.
+plugins {
+    id 'java'
+}
+
+def sdkRepo = providers.gradleProperty('sdkRepo').get()
+def sdkCoordinates = providers.gradleProperty('sdkCoordinates').get()
+
+repositories {
+    // The SDK comes only from the repository run.sh published it to, never
+    // from Maven Central.
+    exclusiveContent {
+        forRepository {
+            maven { url = uri(sdkRepo) }
+        }
+        filter {
+            includeGroup 'com.mailchimp'
+        }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation sdkCoordinates
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// CI runs Java 11, so compile against the Java 11 API whatever JDK runs Gradle.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
+}
+
+test {
+    useJUnitPlatform()
+    outputs.upToDateWhen { false }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+        showStandardStreams = true
+    }
+}

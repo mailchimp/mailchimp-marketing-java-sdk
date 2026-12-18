@@ -6,3 +6,5 @@ LICENSE
 NOTICE
 .github/workflows/ci.yml
 .publish/prepare.sh
+integration/
+.github/workflows/integration.yml

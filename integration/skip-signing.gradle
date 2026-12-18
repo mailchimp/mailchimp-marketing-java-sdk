@@ -1,0 +1,7 @@
+// Init script for run.sh: publishing locally doesn't need the release signing
+// keys, so turn the signing tasks off and publish without .asc signatures.
+allprojects {
+    tasks.withType(Sign).configureEach {
+        enabled = false
+    }
+}
